@@ -1,0 +1,33 @@
+#!/bin/sh
+# 复刻 luci-app-rtl9617c-pon 的 94-rtl9617c-cpu 默认 CPU 策略（该包已从纯净版删除）。
+# 原文件也负责首次建立 system.cpu / system.cpu_defaults 两个 section；
+# 另外 files/ 覆盖层不走包 postinst，这里顺手 enable + start rtl9617c-cpu 的 init 脚本。
+
+board=$(cat /tmp/sysinfo/board_name 2>/dev/null)
+case "$board" in
+	tianyi,tyfca1*)
+		recommended=700000
+		;;
+	*)
+		recommended=1000000
+		;;
+esac
+
+if [ -z "$(uci -q get system.cpu_defaults.frequency)" ]; then
+	uci -q set system.cpu_defaults=cpu_defaults
+	uci -q set system.cpu_defaults.frequency="$recommended"
+	uci -q commit system
+fi
+
+if [ -z "$(uci -q get system.cpu.governor)" ]; then
+	uci -q set system.cpu=cpu
+	uci -q set system.cpu.governor='userspace'
+	uci -q set system.cpu.frequency="$recommended"
+	uci -q commit system
+fi
+
+chmod 0755 /usr/share/rpcd/ucode/luci.rtl9617c-system 2>/dev/null
+chmod 0644 /usr/share/ucode/rtl9617c/hw.uc 2>/dev/null
+[ -x /etc/init.d/rtl9617c-cpu ] && /etc/init.d/rtl9617c-cpu enable
+[ -x /etc/init.d/rtl9617c-cpu ] && /etc/init.d/rtl9617c-cpu start
+exit 0

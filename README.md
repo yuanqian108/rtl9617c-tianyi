@@ -18,10 +18,12 @@
 - **路由基础**：WAN（lan1 2.5G / 4GE）/ LAN 桥、防火墙 + NAT、DHCP、Wi-Fi 6（WFO 硬件卸载）、组播代理（omcproxy）
 - **RTL9617C 专属**：PE 协处理器看板、智能硬件流控 v2（首包 DPI 七层识别 + 8 队列硬件 QoS）
 - **USB 挂载**：block-mount + kmod-usb-storage / uas + VFAT / exFAT / NTFS3 / ext4（原版内核没有这些文件系统模块，插 U 盘只能识别不能挂）
-- **主题/调频**：Argon 主题、autocore（概览页 CPU 频率温度）、luci-app-cpufreq（CPU 调频；原 rtl9617c-cpu 随 pon 包一起删了，默认值由 files/etc/uci-defaults/91-cpufreq-defaults 设 ondemand 400000-1100000）
+- **主题/调频**：Argon 主题、autocore（概览页 CPU 频率 + 温度）、原生 rtl9617c-cpu（CPU Frequency 页面 + init；文件从 luci-app-rtl9617c-pon 提取到 files/，仍用 system.cpu.* 配置）。不再用 luci-app-cpufreq
 - **rtl9617c-toys 小挂件**：客户端统计（client-stats）
 - **已移除**：SSR Plus / OpenClash 及全套代理核心、QModem、ddns-go / ddnsto、FXS 电话、FTTR、**PON/ONU 相关**（luci-app-rtl9617c-pon + rtl9617c-pon-control，后者由 patches/ 的 image/Makefile 去掉）、状态页温度行（status-temp，依赖 PON 包）、PON 桥接助手（pon-bridge）、htop
 
+> 温度：概览页的 CPU 行已由 autocore 显示（例：`ARMv8 ... x 4 (1000MHz, 62.2°C)`）；原 rtl9617c-cpu 页面顶部也有温度 KPI；也可 `cat /sys/class/thermal/thermal_zone0/temp`。不需要 status-temp 小挂件。
+>
 > 需要代理时请自行在固件里安装 sing-box / OpenClash 等（自备运行文件），本固件不预置任何代理插件。
 
 ## 怎么编译

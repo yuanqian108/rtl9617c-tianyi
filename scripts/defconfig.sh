@@ -30,8 +30,6 @@ REQUIRED=(
   luci-app-rtl9617c-client-stats
   luci-theme-argon
   autocore
-  luci-app-cpufreq
-  cpufreq
   block-mount
   kmod-usb-storage
   kmod-usb-storage-uas
