@@ -1,0 +1,13 @@
+#!/bin/sh
+# 默认 DPI 模式 = qos（rtl9617c QoS v2）。OAF 的 appfilter 服务先把开机禁用，
+# 要用家长控制在「网络 → DPI 模式切换」页面点一下 OAF 即可（避免两套 DPI 同时开）。
+
+[ -f /etc/rtl9617c-dpi-mode.state ] || echo qos > /etc/rtl9617c-dpi-mode.state
+
+if [ -x /etc/init.d/appfilter ]; then
+	/etc/init.d/appfilter disable >/dev/null 2>&1
+	uci -q set appfilter.global.enable='0'
+	uci -q set appfilter.global.disable_hnat='0'
+	uci -q commit appfilter
+fi
+exit 0

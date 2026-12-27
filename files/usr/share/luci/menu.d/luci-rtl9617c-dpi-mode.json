@@ -1,0 +1,13 @@
+{
+	"admin/network/rtl9617c-dpi-mode": {
+		"title": "DPI 模式切换",
+		"order": 62,
+		"action": {
+			"type": "view",
+			"path": "rtl9617c-dpi-mode"
+		},
+		"depends": {
+			"acl": [ "luci-rtl9617c-dpi-mode" ]
+		}
+	}
+}

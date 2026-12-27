@@ -1,0 +1,16 @@
+{
+	"luci-rtl9617c-dpi-mode": {
+		"description": "DPI mode switch (rtl9617c qos-v2 <-> OpenAppFilter)",
+		"read": {
+			"file": {
+				"/usr/sbin/rtl9617c-dpi-mode status": [ "exec" ]
+			}
+		},
+		"write": {
+			"file": {
+				"/usr/sbin/rtl9617c-dpi-mode set qos": [ "exec" ],
+				"/usr/sbin/rtl9617c-dpi-mode set oaf": [ "exec" ]
+			}
+		}
+	}
+}

@@ -26,6 +26,8 @@ echo "配置校验通过: $(grep '^CONFIG_TARGET_taurus_generic_DEVICE_.*=y' .co
 REQUIRED=(
   luci-app-firewall
   luci-app-rtl9617c-qos-v2
+  luci-app-appfilter
+  appfilter
   luci-app-rtl9617c-pe
   luci-app-rtl9617c-client-stats
   luci-theme-argon

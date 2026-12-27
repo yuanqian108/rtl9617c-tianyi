@@ -20,6 +20,7 @@
 - **USB 挂载**：block-mount + kmod-usb-storage / uas + VFAT / exFAT / NTFS3 / ext4（原版内核没有这些文件系统模块，插 U 盘只能识别不能挂）
 - **主题/调频**：Argon 主题、autocore（概览页 CPU 频率 + 温度）、原生 rtl9617c-cpu（CPU Frequency 页面 + init；文件从 luci-app-rtl9617c-pon 提取到 files/，仍用 system.cpu.* 配置）。不再用 luci-app-cpufreq
 - **rtl9617c-toys 小挂件**：客户端统计（client-stats）
+- **DPI 模式切换（Web）**：网络 → DPI 模式切换，一键在 `qos-v2`（rtl9617c QoS v2 + L3FE 硬件分载）和 `oaf`（OpenAppFilter 家长控制）之间切换；两套 DPI 不同时开。默认 qos。页面对应脚本 `/usr/sbin/rtl9617c-dpi-mode`
 - **管理与统计**：luci-app-ttyd（网页终端）、luci-app-nlbwmon（每客户端流量统计）、luci-app-statistics（collectd 图表；含温度 thermal / 调频 cpufreq / 磁盘 df）
 - **USB / NAS**：luci-app-diskman（磁盘分区/格式化 UI）、luci-app-ksmbd + ksmbd-server（SMB 共享）、luci-app-aria2 / luci-app-transmission（下载）
 - **已移除**：SSR Plus / OpenClash 及全套代理核心、QModem、ddns-go / ddnsto、FXS 电话、FTTR、**PON/ONU 相关**（luci-app-rtl9617c-pon + rtl9617c-pon-control，后者由 patches/ 的 image/Makefile 去掉）、状态页温度行（status-temp，依赖 PON 包）、PON 桥接助手（pon-bridge）
