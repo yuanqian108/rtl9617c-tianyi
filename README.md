@@ -24,6 +24,8 @@
 - **USB / NAS**：luci-app-diskman（磁盘分区/格式化 UI）、luci-app-ksmbd + ksmbd-server（SMB 共享）、luci-app-aria2 / luci-app-transmission（下载）
 - **已移除**：SSR Plus / OpenClash 及全套代理核心、QModem、ddns-go / ddnsto、FXS 电话、FTTR、**PON/ONU 相关**（luci-app-rtl9617c-pon + rtl9617c-pon-control，后者由 patches/ 的 image/Makefile 去掉）、状态页温度行（status-temp，依赖 PON 包）、PON 桥接助手（pon-bridge）
 
+> DPI 配置默认值（`files/etc/uci-defaults/92-rtl9617c-dpi-tuning`，纯配置改动）：`dpi.dpi_max_pkts` 16→32（首包检查窗口 ×2）、`global.default_cos` 0→2（未分类流量从 Q0 改到 Q2 默认/普通）。不改 DPI 软件，不打包签名库（签名仍手动导入）。
+>
 > 温度：概览页的 CPU 行已由 autocore 显示（例：`ARMv8 ... x 4 (1000MHz, 62.2°C)`）；原 rtl9617c-cpu 页面顶部也有温度 KPI；也可 `cat /sys/class/thermal/thermal_zone0/temp`。不需要 status-temp 小挂件。
 >
 > 需要代理时请自行在固件里安装 sing-box / OpenClash 等（自备运行文件），本固件不预置任何代理插件。
