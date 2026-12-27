@@ -181,9 +181,12 @@ jobs:
           echo "commit=${COMMIT}" >> "$GITHUB_OUTPUT"
           echo "缓存键: ${KEY}"
           # build_dir 缓存键：源码 commit + 机型 + 配置内容 hash（配置变则缓存自动失效）
+          # 注意：dpi_mode 是编译时二选一，选中的 dpi-<mode>.config 也必须进 hash，
+          # 否则 qos / oaf 两种固件会命中同一个 build_dir 缓存。
           CFG_HASH=$(cat "$GITHUB_WORKSPACE/configs/common.config" \
             "$GITHUB_WORKSPACE/configs/${{ matrix.profile }}.config" \
             "$GITHUB_WORKSPACE/configs/ucode/mac80211.uc" \
+            "$GITHUB_WORKSPACE/configs/dpi-${{ inputs.dpi_mode || 'qos' }}.config" \
             "$GITHUB_WORKSPACE/scripts/diy-part1.sh" \
             "$GITHUB_WORKSPACE/scripts/diy-part2.sh" 2>/dev/null | sha256sum | cut -c1-10)
           BD_KEY="rtl9617c-${SOURCE_SLUG}-builddir-${SAFE_REF}-${COMMIT}-${{ matrix.key }}-${CFG_HASH}"
