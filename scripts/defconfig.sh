@@ -30,6 +30,16 @@ REQUIRED=(
   luci-app-rtl9617c-client-stats
   luci-theme-argon
   autocore
+  luci-app-ttyd
+  ttyd
+  luci-app-nlbwmon
+  nlbwmon
+  luci-app-statistics
+  luci-app-diskman
+  luci-app-ksmbd
+  ksmbd-server
+  luci-app-aria2
+  luci-app-transmission
   block-mount
   kmod-usb-storage
   kmod-usb-storage-uas
