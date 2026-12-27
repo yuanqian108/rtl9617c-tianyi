@@ -51,7 +51,7 @@
 .github/workflows/build.yml   # 主编译流程（matrix 4 机型 + 缓存 + Release）
 scripts/prepare-config.sh      # 拼接 .config，只保留一个机型 profile
 scripts/defconfig.sh           # defconfig 并校验机型唯一
-scripts/diy-part1.sh           # 纯净版：空操作（原版拉取 SSR Plus/OpenClash/QModem）
+scripts/diy-part1.sh           # 纯净版：不再拉取 SSR Plus/OpenClash/QModem，仅保留 rust 构建修复
 scripts/diy-part2.sh           # 时区/5G WiFi/版本标记定制
 configs/common.config          # 通用配置
 configs/<profile>.config       # 各机型配置
