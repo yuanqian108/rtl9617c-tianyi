@@ -45,6 +45,14 @@ on:
         options:
           - "true"
           - "false"
+      dpi_mode:
+        description: "DPI 引擎（二选一）：qos=rtl9617c QoS v2 + DPI，oaf=OpenAppFilter 家长控制"
+        required: false
+        default: qos
+        type: choice
+        options:
+          - qos
+          - oaf
   schedule:
     - cron: "0 18 * * 0"
   push:
@@ -246,6 +254,7 @@ jobs:
       - name: Load configuration
         env:
           PROFILE: ${{ matrix.profile }}
+          DPI_MODE: ${{ inputs.dpi_mode || 'qos' }}
         run: |
           bash scripts/prepare-config.sh "$PROFILE"
 
@@ -286,6 +295,8 @@ jobs:
           fi
 
       - name: Validate configuration
+        env:
+          DPI_MODE: ${{ inputs.dpi_mode || 'qos' }}
         run: |
           cd "$CACHE_ROOT"
           bash "$GITHUB_WORKSPACE/scripts/defconfig.sh" "$PWD"

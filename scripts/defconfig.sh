@@ -25,9 +25,6 @@ echo "配置校验通过: $(grep '^CONFIG_TARGET_taurus_generic_DEVICE_.*=y' .co
 # ---- 纯净版必需包：路由基础 + QoS/DPI + USB 挂载 + Argon + CPU 调频 ----
 REQUIRED=(
   luci-app-firewall
-  luci-app-rtl9617c-qos-v2
-  luci-app-appfilter
-  appfilter
   luci-app-rtl9617c-pe
   luci-app-rtl9617c-client-stats
   luci-theme-argon
@@ -60,9 +57,33 @@ else
   echo "纯净版必需包校验通过（${#REQUIRED[@]} 项）"
 fi
 
-# QoS v2 的 DPI 引擎
-grep -q '^CONFIG_PACKAGE_luci-app-rtl9617c-qos-v2_WITH_DPI=y' .config || \
-  echo "::warning::QoS DPI 引擎未启用"
+# ---- DPI 引擎：编译时二选一（dpi_mode: qos = rtl9617c QoS v2；oaf = OpenAppFilter） ----
+DPI_QOS=n; DPI_OAF=n
+grep -q '^CONFIG_PACKAGE_luci-app-rtl9617c-qos-v2=y' .config && DPI_QOS=y
+grep -q '^CONFIG_PACKAGE_luci-app-appfilter=y' .config && DPI_OAF=y
+if [ "$DPI_QOS" = y ] && [ "$DPI_OAF" = y ]; then
+  echo "::error::DPI 引擎 qos-v2 与 OpenAppFilter(OAF) 同时被选中，必须二选一"
+  exit 1
+fi
+if [ "$DPI_QOS" = y ]; then
+  grep -q '^CONFIG_PACKAGE_luci-app-rtl9617c-qos-v2_WITH_DPI=y' .config || \
+    echo "::warning::QoS DPI 引擎未启用"
+  echo "DPI 引擎校验：qos（rtl9617c QoS v2 + DPI）"
+elif [ "$DPI_OAF" = y ]; then
+  grep -q '^CONFIG_PACKAGE_appfilter=y' .config || \
+    echo "::warning::OAF 的 appfilter 未启用"
+  echo "DPI 引擎校验：oaf（OpenAppFilter）"
+else
+  echo "::warning::没有选中任何 DPI 引擎（qos-v2 / OAF）"
+fi
+if [ -n "${DPI_MODE:-}" ]; then
+  if [ "$DPI_MODE" = qos ] && [ "$DPI_QOS" != y ]; then
+    echo "::warning::dpi_mode=qos 但 .config 未选中 qos-v2"
+  fi
+  if [ "$DPI_MODE" = oaf ] && [ "$DPI_OAF" != y ]; then
+    echo "::warning::dpi_mode=oaf 但 .config 未选中 OAF"
+  fi
+fi
 
 # 简体中文：luci i18n 包是 HIDDEN，必须靠 LUCI_LANG_zh_Hans 拉入
 grep -q '^CONFIG_LUCI_LANG_zh_Hans=y' .config || \

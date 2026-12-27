@@ -14,6 +14,17 @@ DEVICE="$ROOT/configs/${PROFILE}.config"
 
 cat "$COMMON" "$DEVICE" > "$SRC/.config"
 
+# DPI 引擎：编译时二选一。DPI_MODE=qos（默认）| oaf
+DPI_MODE="${DPI_MODE:-qos}"
+case "$DPI_MODE" in
+  qos|oaf) ;;
+  *) echo "DPI_MODE 只能是 qos 或 oaf（当前: $DPI_MODE）" >&2; exit 1 ;;
+esac
+DPI_CFG="$ROOT/configs/dpi-${DPI_MODE}.config"
+[ -f "$DPI_CFG" ] || { echo "缺少 $DPI_CFG" >&2; exit 1; }
+cat "$DPI_CFG" >> "$SRC/.config"
+echo "DPI 引擎: $DPI_MODE"
+
 # Keep exactly one device profile selected
 sed -i '/^CONFIG_TARGET_taurus_generic_DEVICE_.*=/d' "$SRC/.config"
 echo "CONFIG_TARGET_taurus_generic_DEVICE_${PROFILE}=y" >> "$SRC/.config"
