@@ -13,12 +13,15 @@
 
 > 这 4 个机型是 crysister 源码独有的（lyq1996 主仓库没有）。ASIC 版和标准版 DTS 不同，**固件不通用**，请勿刷错。
 
-## 内置插件
+## 内置功能（纯净路由版）
 
-- **RTL9617C 专属**：PON/ONU 管理、PE 协处理器看板、智能硬件流控 v2（含 VPN 硬件加速、流量镜像、防火墙）、Wi-Fi 6 WFO、FTTR
-- **代理插件**：`luci-app-ssr-plus`（SSR Plus 最新版 v198.8，来自 [fw876/helloworld](https://github.com/fw876/helloworld) dev 分支）+ `luci-app-openclash` 的 **LuCI 界面已内置**
+- **路由基础**：WAN（lan1 2.5G / 4GE）/ LAN 桥、防火墙 + NAT、DHCP、Wi-Fi 6（WFO 硬件卸载）、组播代理（omcproxy）
+- **RTL9617C 专属**：PON/ONU 管理、PE 协处理器看板、智能硬件流控 v2（首包 DPI 七层识别 + 8 队列硬件 QoS）
+- **USB 挂载**：block-mount + kmod-usb-storage / uas + VFAT / exFAT / NTFS3 / ext4（原版内核没有这些文件系统模块，插 U 盘只能识别不能挂）
+- **主题/调频**：Argon 主题、autocore（概览页 CPU 频率温度）、luci-app-cpufreq（CPU 调频）
+- **已移除**：SSR Plus / OpenClash 及全套代理核心、QModem、ddns-go / ddnsto、FXS 电话、FTTR、htop
 
-> **SSR Plus 的代理核心已全部编译进固件**：Xray-core、Mihomo（Clash）、Shadowsocks-Rust（sslocal/ssserver）、ShadowsocksR-libev（ssr-local/ssr-redir/ssr-server）、ChinaDNS-NG、MosDNS、Shadow-TLS、NaiveProxy、Simple-Obfs、v2ray-plugin、3proxy（HTTP 代理）、ipt2socks、microsocks、dns2tcp、v2ray-geoip/geosite。刷机后开箱即用，无需再下载核心（仅 `kcptun-client` 无可用源码包未编入）。OpenClash 仍只装界面，clash 核心需自行下载。
+> 需要代理时请自行在固件里安装 sing-box / OpenClash 等（自备运行文件），本固件不预置任何代理插件。
 
 ## 怎么编译
 
@@ -48,6 +51,7 @@
 .github/workflows/build.yml   # 主编译流程（matrix 4 机型 + 缓存 + Release）
 scripts/prepare-config.sh      # 拼接 .config，只保留一个机型 profile
 scripts/defconfig.sh           # defconfig 并校验机型唯一
+scripts/diy-part1.sh           # 纯净版：空操作（原版拉取 SSR Plus/OpenClash/QModem）
 scripts/diy-part2.sh           # 时区/5G WiFi/版本标记定制
 configs/common.config          # 通用配置
 configs/<profile>.config       # 各机型配置
