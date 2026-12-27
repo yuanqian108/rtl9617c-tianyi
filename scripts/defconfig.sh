@@ -28,6 +28,9 @@ REQUIRED=(
   luci-app-rtl9617c-qos-v2
   luci-app-rtl9617c-pe
   luci-app-rtl9617c-pon
+  luci-app-rtl9617c-status-temp
+  luci-app-rtl9617c-client-stats
+  luci-app-rtl9617c-pon-bridge
   luci-theme-argon
   autocore
   luci-app-cpufreq

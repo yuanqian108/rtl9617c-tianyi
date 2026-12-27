@@ -233,6 +233,9 @@ jobs:
       - name: Update & install feeds
         run: |
           cd "$CACHE_ROOT"
+          # crysister/rtl9617c-toys：温度行 / 客户端统计 / PON L2 桥接助手 三个小挂件
+          grep -q '^src-git rtl9617c_toys ' feeds.conf.default || \
+            echo 'src-git rtl9617c_toys https://github.com/crysister/rtl9617c-toys.git;main' >> feeds.conf.default
           for i in 1 2 3; do
             ./scripts/feeds update -a && break
             [ "$i" = 3 ] && exit 1
