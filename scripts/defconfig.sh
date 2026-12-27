@@ -27,10 +27,7 @@ REQUIRED=(
   luci-app-firewall
   luci-app-rtl9617c-qos-v2
   luci-app-rtl9617c-pe
-  luci-app-rtl9617c-pon
-  luci-app-rtl9617c-status-temp
   luci-app-rtl9617c-client-stats
-  luci-app-rtl9617c-pon-bridge
   luci-theme-argon
   autocore
   luci-app-cpufreq
@@ -77,6 +74,10 @@ FORBIDDEN=(
   ddnsto
   luci-app-rtl9617c-fxs
   luci-app-fttr
+  luci-app-rtl9617c-pon
+  rtl9617c-pon-control
+  luci-app-rtl9617c-status-temp
+  luci-app-rtl9617c-pon-bridge
 )
 LEFT=""
 for p in "${FORBIDDEN[@]}"; do
@@ -86,5 +87,5 @@ done
 if [ -n "$LEFT" ]; then
   echo "::warning::纯净版仍选中了以下应移除的包:${LEFT}"
 else
-  echo "纯净版无代理 / 模组 / DDNS / 电话 / FTTR 等附加包"
+  echo "纯净版无代理 / 模组 / DDNS / 电话 / FTTR / PON 等附加包"
 fi

@@ -16,11 +16,11 @@
 ## 内置功能（纯净路由版）
 
 - **路由基础**：WAN（lan1 2.5G / 4GE）/ LAN 桥、防火墙 + NAT、DHCP、Wi-Fi 6（WFO 硬件卸载）、组播代理（omcproxy）
-- **RTL9617C 专属**：PON/ONU 管理、PE 协处理器看板、智能硬件流控 v2（首包 DPI 七层识别 + 8 队列硬件 QoS）
+- **RTL9617C 专属**：PE 协处理器看板、智能硬件流控 v2（首包 DPI 七层识别 + 8 队列硬件 QoS）
 - **USB 挂载**：block-mount + kmod-usb-storage / uas + VFAT / exFAT / NTFS3 / ext4（原版内核没有这些文件系统模块，插 U 盘只能识别不能挂）
-- **主题/调频**：Argon 主题、autocore（概览页 CPU 频率温度）、luci-app-cpufreq（CPU 调频）
-- **rtl9617c-toys 小挂件**：状态页温度行（status-temp）、客户端统计（client-stats）、PON L2 桥接助手（pon-bridge）
-- **已移除**：SSR Plus / OpenClash 及全套代理核心、QModem、ddns-go / ddnsto、FXS 电话、FTTR、htop
+- **主题/调频**：Argon 主题、autocore（概览页 CPU 频率温度）、luci-app-cpufreq（CPU 调频；原 rtl9617c-cpu 随 pon 包一起删了，默认值由 files/etc/uci-defaults/91-cpufreq-defaults 设 ondemand 400000-1100000）
+- **rtl9617c-toys 小挂件**：客户端统计（client-stats）
+- **已移除**：SSR Plus / OpenClash 及全套代理核心、QModem、ddns-go / ddnsto、FXS 电话、FTTR、**PON/ONU 相关**（luci-app-rtl9617c-pon + rtl9617c-pon-control，后者由 patches/ 的 image/Makefile 去掉）、状态页温度行（status-temp，依赖 PON 包）、PON 桥接助手（pon-bridge）、htop
 
 > 需要代理时请自行在固件里安装 sing-box / OpenClash 等（自备运行文件），本固件不预置任何代理插件。
 
