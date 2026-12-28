@@ -105,3 +105,23 @@ grep -q '^CONFIG_PACKAGE_luci-app-openclash=y' .config || \
 # 确认 autocore（概览页 CPU 频率/温度）已启用
 grep -q '^CONFIG_PACKAGE_autocore=y' .config || \
   echo "::warning::autocore 未启用（概览页将不显示 CPU 频率/温度）"
+
+# ---- iStoreOS Quickstart + iStore 应用商店（quickstart-usb 分支新增）----
+for p in luci-app-store luci-app-quickstart quickstart; do
+  grep -q "^CONFIG_PACKAGE_${p}=y" .config || \
+    echo "::warning::${p} 未启用（检查 nas/nas_luci/istore feed 是否索引）"
+done
+for p in luci-lua-runtime luci-lib-taskd luci-lib-xterm taskd shadow-utils shadow-useradd \
+         mount-utils lsblk e2fsprogs parted smartmontools smartd smartmontools-drivedb \
+         mdadm ip-full bash curl tar script-utils coreutils coreutils-stty; do
+  grep -q "^CONFIG_PACKAGE_${p}=y" .config || \
+    echo "::warning::quickstart/iStore 依赖 ${p} 未启用"
+done
+
+# ---- USB 存储挂载组件 ----
+for p in block-mount kmod-usb-core kmod-usb2 kmod-usb3 kmod-usb-xhci-hcd \
+         kmod-usb-storage kmod-usb-storage-uas kmod-fs-vfat kmod-fs-exfat \
+         kmod-fs-ntfs3 kmod-fs-ext4; do
+  grep -q "^CONFIG_PACKAGE_${p}=y" .config || \
+    echo "::warning::USB 存储组件 ${p} 未启用"
+done
