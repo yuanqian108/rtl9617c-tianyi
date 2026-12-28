@@ -118,6 +118,11 @@ for p in luci-lua-runtime luci-lib-taskd luci-lib-xterm taskd shadow-utils shado
     echo "::warning::quickstart/iStore 依赖 ${p} 未启用"
 done
 
+# ---- 调试：tar / quickstart / store 的 .config 状态 ----
+echo "--- debug config: tar/store/quickstart ---"
+grep -nE '^CONFIG_PACKAGE_(tar|TAR_|luci-app-store|luci-app-quickstart|quickstart)' .config | head -30 || true
+echo "--- debug config: end ---"
+
 # ---- USB 存储挂载组件 ----
 for p in block-mount kmod-usb-core kmod-usb2 kmod-usb3 kmod-usb-xhci-hcd \
          kmod-usb-storage kmod-usb-storage-uas kmod-fs-vfat kmod-fs-exfat \

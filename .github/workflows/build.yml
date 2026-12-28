@@ -366,6 +366,23 @@ jobs:
           key: ${{ steps.cache-key.outputs.dl-key }}
           path: ${{ env.CACHE_ROOT }}/dl
 
+      - name: Fix host UPX path for mihomo
+        # 新版 helloworld mihomo Makefile 用 $(STAGING_DIR_HOST)/bin/upx，
+        # 但 package host-build 的 upx 实际装在 staging_dir/hostpkg/bin/upx。
+        run: |
+          cd "$CACHE_ROOT"
+          if [ ! -x staging_dir/host/bin/upx ]; then
+            U=$(find staging_dir -maxdepth 4 -type f -name upx 2>/dev/null | head -1)
+            if [ -n "$U" ]; then
+              mkdir -p staging_dir/host/bin
+              ln -sf "$PWD/$U" staging_dir/host/bin/upx
+              echo "linked $PWD/$U -> staging_dir/host/bin/upx"
+            else
+              echo "::warning::host upx not found in staging_dir"
+            fi
+          fi
+          ls -la staging_dir/host/bin/upx 2>&1 || true
+
       - name: Compile firmware
         id: compile
         run: |
